@@ -1,0 +1,452 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════
+   SARAHA AURA — Design System v2.0
+   ═══════════════════════════════════════ */
+
+/* ── Light Mode Tokens ── */
+:root {
+  --aura-bg: #FAFBFC;
+  --aura-surface: #FFFFFF;
+  --aura-surface-raised: #F8F9FB;
+  --aura-border: #E8ECF1;
+  --aura-border-subtle: #F0F2F5;
+  --aura-text: #1A1D26;
+  --aura-text-secondary: #6B7280;
+  --aura-text-tertiary: #9CA3AF;
+
+  --aura-primary: #6C5CE7;
+  --aura-primary-hover: #5A4BD6;
+  --aura-primary-soft: #EDE9FE;
+  --aura-primary-glow: rgba(108, 92, 231, 0.15);
+
+  --aura-accent: #00B894;
+  --aura-accent-soft: #D1FAE5;
+  --aura-warning: #F59E0B;
+  --aura-warning-soft: #FEF3C7;
+  --aura-danger: #E17055;
+  --aura-danger-soft: #FEE2E2;
+
+  --aura-gradient: linear-gradient(135deg, #6C5CE7 0%, #00B894 100%);
+  --aura-radius-sm: 8px;
+  --aura-radius-md: 12px;
+  --aura-radius-lg: 16px;
+  --aura-radius-xl: 20px;
+  --aura-radius-2xl: 24px;
+  --aura-radius-full: 9999px;
+
+  --aura-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --aura-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.06);
+  --aura-shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.08);
+  --aura-shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.1);
+  --aura-shadow-glow: 0 0 40px var(--aura-primary-glow);
+}
+
+/* ── Dark Mode Tokens ── */
+.dark {
+  --aura-bg: #0F1117;
+  --aura-surface: #1A1D28;
+  --aura-surface-raised: #222536;
+  --aura-border: #2A2D3A;
+  --aura-border-subtle: #1F2233;
+  --aura-text: #F0F0F5;
+  --aura-text-secondary: #9CA3B0;
+  --aura-text-tertiary: #636878;
+
+  --aura-primary: #A78BFA;
+  --aura-primary-hover: #B9A0FF;
+  --aura-primary-soft: rgba(167, 139, 250, 0.12);
+  --aura-primary-glow: rgba(167, 139, 250, 0.2);
+
+  --aura-accent: #34D399;
+  --aura-accent-soft: rgba(52, 211, 153, 0.12);
+  --aura-warning-soft: rgba(245, 158, 11, 0.12);
+  --aura-danger-soft: rgba(225, 112, 85, 0.12);
+
+  --aura-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --aura-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+  --aura-shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.35);
+  --aura-shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --aura-bg: #0F1117;
+    --aura-surface: #1A1D28;
+    --aura-surface-raised: #222536;
+    --aura-border: #2A2D3A;
+    --aura-border-subtle: #1F2233;
+    --aura-text: #F0F0F5;
+    --aura-text-secondary: #9CA3B0;
+    --aura-text-tertiary: #636878;
+    --aura-primary: #A78BFA;
+    --aura-primary-hover: #B9A0FF;
+    --aura-primary-soft: rgba(167, 139, 250, 0.12);
+    --aura-primary-glow: rgba(167, 139, 250, 0.2);
+    --aura-accent: #34D399;
+    --aura-accent-soft: rgba(52, 211, 153, 0.12);
+    --aura-warning-soft: rgba(245, 158, 11, 0.12);
+    --aura-danger-soft: rgba(225, 112, 85, 0.12);
+    --aura-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+    --aura-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+    --aura-shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.35);
+    --aura-shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* ── Tailwind Custom Theme ── */
+@theme inline {
+  --color-primary: var(--aura-primary);
+  --color-primary-hover: var(--aura-primary-hover);
+  --color-accent: var(--aura-accent);
+}
+
+/* ═══════════════════════════════════════
+   BASE STYLES
+   ═══════════════════════════════════════ */
+
+body {
+  background-color: var(--aura-bg);
+  color: var(--aura-text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ═══════════════════════════════════════
+   COMPONENT UTILITIES
+   ═══════════════════════════════════════ */
+
+/* Surface Card */
+@utility surface {
+  background: var(--aura-surface);
+  border: 1px solid var(--aura-border);
+  border-radius: var(--aura-radius-lg);
+  box-shadow: var(--aura-shadow-sm);
+}
+
+/* Glass Effect */
+@utility glass {
+  background: var(--aura-surface);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--aura-border);
+  box-shadow: var(--aura-shadow-md);
+}
+
+/* ── Card Components ── */
+.aura-card {
+  background: var(--aura-surface);
+  border: 1px solid var(--aura-border);
+  border-radius: var(--aura-radius-lg);
+  box-shadow: var(--aura-shadow-sm);
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+  &:hover {
+    box-shadow: var(--aura-shadow-md);
+    border-color: var(--aura-primary);
+  }
+}
+
+.aura-card-flat {
+  background: var(--aura-surface);
+  border: 1px solid var(--aura-border);
+  border-radius: var(--aura-radius-lg);
+  padding: 1.5rem;
+}
+
+/* Legacy glass-card compat */
+.glass-card {
+  background: var(--aura-surface);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--aura-border);
+  box-shadow: var(--aura-shadow-md);
+  padding: 1.5rem;
+  border-radius: var(--aura-radius-xl);
+  transition: all 0.3s ease;
+  &:hover {
+    box-shadow: var(--aura-shadow-lg);
+  }
+}
+
+/* ── Button System ── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--aura-primary);
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--aura-radius-md);
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: -0.01em;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1), 0 0 0 0 var(--aura-primary-glow);
+  cursor: pointer;
+  border: none;
+  &:hover {
+    background: var(--aura-primary-hover);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15), 0 0 0 4px var(--aura-primary-glow);
+    transform: translateY(-1px);
+  }
+  &:active {
+    transform: translateY(0) scale(0.98);
+  }
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: transparent;
+  color: var(--aura-text);
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--aura-radius-md);
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: -0.01em;
+  transition: all 0.2s ease;
+  border: 1px solid var(--aura-border);
+  cursor: pointer;
+  &:hover {
+    background: var(--aura-surface-raised);
+    border-color: var(--aura-primary);
+    color: var(--aura-primary);
+  }
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: transparent;
+  color: var(--aura-text-secondary);
+  padding: 0.5rem 1rem;
+  border-radius: var(--aura-radius-sm);
+  font-weight: 500;
+  font-size: 0.875rem;
+  transition: all 0.15s ease;
+  border: none;
+  cursor: pointer;
+  &:hover {
+    background: var(--aura-surface-raised);
+    color: var(--aura-text);
+  }
+}
+
+.btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--aura-danger-soft);
+  color: var(--aura-danger);
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--aura-radius-md);
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+  cursor: pointer;
+  &:hover {
+    background: var(--aura-danger);
+    color: white;
+  }
+}
+
+/* ── Input System ── */
+.input-field {
+  width: 100%;
+  background: var(--aura-surface-raised);
+  border: 1.5px solid var(--aura-border);
+  border-radius: var(--aura-radius-md);
+  padding: 0.75rem 1rem;
+  font-size: 0.9375rem;
+  font-weight: 450;
+  color: var(--aura-text);
+  transition: all 0.2s ease;
+  outline: none;
+  &::placeholder {
+    color: var(--aura-text-tertiary);
+    font-weight: 400;
+  }
+  &:hover {
+    border-color: var(--aura-text-tertiary);
+  }
+  &:focus {
+    border-color: var(--aura-primary);
+    box-shadow: 0 0 0 3px var(--aura-primary-glow);
+    background: var(--aura-surface);
+  }
+}
+
+/* ── Badge System ── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--aura-radius-full);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.badge-primary {
+  background: var(--aura-primary-soft);
+  color: var(--aura-primary);
+}
+
+.badge-success {
+  background: var(--aura-accent-soft);
+  color: var(--aura-accent);
+}
+
+.badge-warning {
+  background: var(--aura-warning-soft);
+  color: var(--aura-warning);
+}
+
+.badge-danger {
+  background: var(--aura-danger-soft);
+  color: var(--aura-danger);
+}
+
+/* ── Message Card ── */
+.message-card {
+  background: var(--aura-surface);
+  border: 1px solid var(--aura-border);
+  border-radius: var(--aura-radius-lg);
+  padding: 1.25rem;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  position: relative;
+  &:hover {
+    border-color: var(--aura-primary);
+    box-shadow: var(--aura-shadow-md);
+    transform: translateY(-1px);
+  }
+  &.active {
+    border-color: var(--aura-primary);
+    background: var(--aura-primary-soft);
+  }
+  &.suspicious {
+    border-left: 3px solid var(--aura-warning);
+  }
+}
+
+/* ── Anonymous Tag ── */
+.anon-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--aura-radius-full);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  background: var(--aura-primary-soft);
+  color: var(--aura-primary);
+  &::before {
+    content: '🔒';
+    font-size: 0.625rem;
+  }
+}
+
+.verified-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--aura-radius-full);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  background: var(--aura-accent-soft);
+  color: var(--aura-accent);
+  &::before {
+    content: '✓';
+    font-weight: 800;
+    margin-right: 0.125rem;
+  }
+}
+
+/* ── Skeleton Loader ── */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--aura-border-subtle) 25%,
+    var(--aura-border) 50%,
+    var(--aura-border-subtle) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.5s ease-in-out infinite;
+  border-radius: var(--aura-radius-sm);
+}
+
+@keyframes skeleton-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ═══════════════════════════════════════
+   GLOBAL ENHANCEMENTS
+   ═══════════════════════════════════════ */
+
+/* Custom Selection */
+::selection {
+  background: var(--aura-primary-soft);
+  color: var(--aura-primary);
+}
+
+/* Focus Ring (Accessibility) */
+*:focus-visible {
+  outline: 2px solid var(--aura-primary);
+  outline-offset: 2px;
+  border-radius: var(--aura-radius-sm);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--aura-border);
+  border-radius: var(--aura-radius-full);
+  &:hover {
+    background: var(--aura-text-tertiary);
+  }
+}
+
+/* Scrollbar hide utility */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
