@@ -1,4 +1,4 @@
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'saraha-backend-production.up.railway.app/api' || 'http://localhost:3006/api';
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://saraha-backend-production.up.railway.app/api';
 
 const handleResponse = async (res) => {
   if (res.status === 401) {
